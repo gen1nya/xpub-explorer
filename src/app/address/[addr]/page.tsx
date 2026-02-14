@@ -2,6 +2,7 @@ import { getAddress } from "@/lib/nownodes";
 import { getChain } from "@/lib/chains";
 import AccountSummary from "@/components/AccountSummary";
 import TransactionList from "@/components/TransactionList";
+import BackButton from "@/components/BackButton";
 
 interface Props {
   params: { addr: string };
@@ -37,6 +38,7 @@ export default async function AddressPage({ params, searchParams }: Props) {
 
   return (
     <div className="space-y-6">
+      <BackButton />
       <AccountSummary
         address={data.address}
         balance={data.balance}

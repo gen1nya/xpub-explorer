@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatAmount, shortenHash, formatTimestamp } from "@/lib/format";
 import CopyButton from "./CopyButton";
+import BackButton from "./BackButton";
 import type { Transaction } from "@/types/nownodes";
 import type { ChainConfig } from "@/lib/chains";
 import type { DerivedAddress } from "@/lib/derive";
@@ -63,6 +64,7 @@ export default function TransactionDetail({
 }: TransactionDetailProps) {
   return (
     <div className="space-y-6 animate-fade-in-up">
+      <BackButton />
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
         <h2 className="text-lg font-semibold text-white mb-4">
           Transaction Details

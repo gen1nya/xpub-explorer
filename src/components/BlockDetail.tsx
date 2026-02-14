@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatTimestamp, shortenHash } from "@/lib/format";
 import CopyButton from "./CopyButton";
+import BackButton from "./BackButton";
 import type { Block } from "@/types/nownodes";
 import type { ChainConfig } from "@/lib/chains";
 
@@ -12,6 +13,7 @@ interface BlockDetailProps {
 export default function BlockDetail({ block, chain }: BlockDetailProps) {
   return (
     <div className="space-y-6 animate-fade-in-up">
+      <BackButton />
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-white">

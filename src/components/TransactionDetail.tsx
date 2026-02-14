@@ -35,13 +35,13 @@ function AddressLink({
         <Link
           href={`/address/${addr}?chain=${chain.id}${xpub ? `&xpub=${xpub}` : ""}`}
           className={`font-mono text-xs break-all ${
-            own ? "text-purple-400 hover:text-purple-300" : "text-blue-400 hover:text-blue-300"
+            own ? "text-own-400 hover:text-own-300" : "text-accent-400 hover:text-accent-300"
           }`}
         >
           {shortenHash(addr, 10)}
         </Link>
         {own && (
-          <span className="px-1.5 py-0.5 bg-purple-500/20 text-purple-400 rounded text-[10px] font-medium whitespace-nowrap">
+          <span className="px-1.5 py-0.5 bg-own-500/20 text-own-400 rounded text-[10px] font-medium whitespace-nowrap">
             Own
           </span>
         )}
@@ -62,7 +62,7 @@ export default function TransactionDetail({
   xpub,
 }: TransactionDetailProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in-up">
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
         <h2 className="text-lg font-semibold text-white mb-4">
           Transaction Details
@@ -80,7 +80,7 @@ export default function TransactionDetail({
             <div>
               <Link
                 href={`/block/${tx.blockHeight}?chain=${chain.id}`}
-                className="text-blue-400 hover:text-blue-300"
+                className="text-accent-400 hover:text-accent-300"
               >
                 {tx.blockHeight.toLocaleString()}
               </Link>
@@ -144,9 +144,9 @@ export default function TransactionDetail({
               return (
                 <div
                   key={`${input.txid}-${i}`}
-                  className={`border rounded-lg p-3 ${
+                  className={`border rounded-lg p-3 transition-all duration-200 ${
                     own
-                      ? "border-purple-500/30 bg-purple-500/5"
+                      ? "border-own-500/30 bg-own-500/5"
                       : "border-gray-800"
                   }`}
                 >
@@ -185,9 +185,9 @@ export default function TransactionDetail({
               return (
                 <div
                   key={output.n}
-                  className={`border rounded-lg p-3 ${
+                  className={`border rounded-lg p-3 transition-all duration-200 ${
                     own
-                      ? "border-purple-500/30 bg-purple-500/5"
+                      ? "border-own-500/30 bg-own-500/5"
                       : "border-gray-800"
                   }`}
                 >

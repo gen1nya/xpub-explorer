@@ -34,7 +34,7 @@ function AddressBlock({
 }) {
   return (
     <div
-      className={`w-4 h-4 rounded-sm cursor-pointer transition-all hover:scale-125 hover:bg-purple-400 ${STATE_COLORS[info.state]}`}
+      className={`w-4 h-4 rounded-sm cursor-pointer transition-all hover:scale-125 hover:bg-accent-400 ${STATE_COLORS[info.state]}`}
       onMouseEnter={(e) => onHover(info, e)}
       onMouseLeave={onLeave}
     />
@@ -52,7 +52,7 @@ function AddressTooltip({
 }) {
   return (
     <div
-      className="fixed z-50 bg-gray-900 border border-gray-700 rounded-lg p-3 shadow-xl pointer-events-none max-w-xs"
+      className="fixed z-50 bg-gray-900 border border-gray-700 rounded-lg p-3 shadow-xl pointer-events-none max-w-xs animate-fade-in"
       style={{ left: position.x + 12, top: position.y - 8 }}
     >
       <div className="space-y-1 text-xs">
@@ -107,7 +107,7 @@ function AddressChain({
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <span className="px-2 py-0.5 bg-purple-600/20 text-purple-400 rounded text-xs font-medium">
+        <span className="px-2 py-0.5 bg-accent-600/20 text-accent-400 rounded text-xs font-medium">
           {label}
         </span>
         <span className="text-xs text-gray-500">{addresses.length} addresses</span>
@@ -156,6 +156,12 @@ export default function AddressMap({
     const map = new Map<string, XpubToken>();
     for (const token of tokens) {
       map.set(token.name, token);
+      // Index both with and without bitcoincash: prefix for CashAddr matching
+      if (token.name.startsWith("bitcoincash:")) {
+        map.set(token.name.slice("bitcoincash:".length), token);
+      } else if (/^[qp]/.test(token.name)) {
+        map.set(`bitcoincash:${token.name}`, token);
+      }
     }
     return map;
   }, [tokens]);
@@ -172,7 +178,7 @@ export default function AddressMap({
   const hasLegacy = legacyReceive.length > 0 || legacyChange.length > 0;
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 animate-fade-in-up">
       <h2 className="text-lg font-semibold text-white mb-2">Address Map</h2>
       <p className="text-xs text-gray-500 mb-4">
         Each square is an address. Colors indicate state:

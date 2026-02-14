@@ -69,12 +69,14 @@ export function isXpub(input: string): boolean {
 }
 
 export function detectChainByXpub(input: string): string | null {
+  const matches: string[] = [];
   for (const chain of chainList) {
     if (chain.xpubPrefixes.some((prefix) => input.startsWith(prefix))) {
-      return chain.id;
+      matches.push(chain.id);
     }
   }
-  return null;
+  // Only auto-detect when prefix is unambiguous (single match)
+  return matches.length === 1 ? matches[0] : null;
 }
 
 /** Detect chain by address prefix. Longer prefixes checked first for specificity. */

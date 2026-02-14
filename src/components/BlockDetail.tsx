@@ -11,7 +11,7 @@ interface BlockDetailProps {
 
 export default function BlockDetail({ block, chain }: BlockDetailProps) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in-up">
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-white">
@@ -94,12 +94,12 @@ export default function BlockDetail({ block, chain }: BlockDetailProps) {
             {block.txs.map((tx) => (
               <div
                 key={tx.txid}
-                className="border border-gray-800 rounded-lg p-3 hover:bg-gray-800/30 transition-colors"
+                className="border border-gray-800 rounded-lg p-3 hover:bg-gray-800/30 transition-all duration-200 hover:translate-x-0.5"
               >
                 <div className="flex items-center justify-between">
                   <Link
                     href={`/tx/${tx.txid}?chain=${chain.id}`}
-                    className="text-blue-400 hover:text-blue-300 font-mono text-xs"
+                    className="text-accent-400 hover:text-accent-300 font-mono text-xs"
                   >
                     {shortenHash(tx.txid, 12)}
                   </Link>

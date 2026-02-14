@@ -16,7 +16,7 @@ export default function AddressList({ tokens, chain, xpub }: AddressListProps) {
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto animate-fade-in">
       <table className="w-full text-sm">
         <thead>
           <tr className="text-gray-500 text-xs border-b border-gray-800">
@@ -31,7 +31,7 @@ export default function AddressList({ tokens, chain, xpub }: AddressListProps) {
           {tokens.map((token) => (
             <tr
               key={token.name}
-              className="border-b border-gray-800/50 hover:bg-gray-800/30"
+              className="border-b border-gray-800/50 hover:bg-gray-800/30 transition-colors duration-150"
             >
               <td className="py-2 pr-4 text-gray-400 font-mono text-xs">
                 {token.path}
@@ -40,7 +40,7 @@ export default function AddressList({ tokens, chain, xpub }: AddressListProps) {
                 <div className="flex items-center gap-1">
                   <Link
                     href={`/address/${token.name}?chain=${chain.id}${xpub ? `&xpub=${xpub}` : ""}`}
-                    className="text-blue-400 hover:text-blue-300 font-mono text-xs"
+                    className="text-accent-400 hover:text-accent-300 font-mono text-xs"
                   >
                     {shortenHash(token.name, 10)}
                   </Link>

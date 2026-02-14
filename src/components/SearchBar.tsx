@@ -68,11 +68,11 @@ export default function SearchBar({ chain, onChainChange }: SearchBarProps) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Enter xpub, address, txid, or block height/hash..."
-          className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 font-mono text-sm"
+          className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-accent-500 focus-glow transition-all duration-200 font-mono text-sm"
         />
         <button
           type="submit"
-          className="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
+          className="px-6 py-3 bg-accent-600 text-white rounded-lg font-medium hover:bg-accent-700 transition-all duration-200 hover:shadow-lg hover:shadow-accent-600/25 active:scale-[0.97]"
         >
           Search
         </button>

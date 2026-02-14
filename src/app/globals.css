@@ -1,3 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 100ms;
+    animation-fill-mode: both;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+    animation-fill-mode: both;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+    animation-fill-mode: both;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+    animation-fill-mode: both;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+    animation-fill-mode: both;
+  }
+}
+
+.focus-glow:focus {
+  box-shadow: 0 0 0 3px rgba(93, 54, 157, 0.3);
+}

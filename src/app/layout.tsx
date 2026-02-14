@@ -17,7 +17,7 @@ export default function RootLayout({
       <body className="bg-gray-950 text-white min-h-screen">
         <header className="border-b border-gray-800">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-            <Link href="/" className="text-xl font-bold text-white hover:text-blue-400 transition-colors">
+            <Link href="/" className="text-xl font-bold text-white hover:text-accent-400 transition-colors">
               xpub Explorer
             </Link>
             <span className="text-xs text-gray-500">
@@ -25,7 +25,7 @@ export default function RootLayout({
             </span>
           </div>
         </header>
-        <main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
+        <main className="max-w-6xl mx-auto px-4 py-8 animate-fade-in">{children}</main>
       </body>
     </html>
   );

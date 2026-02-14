@@ -14,9 +14,9 @@ export default function ChainSelector({ value, onChange }: ChainSelectorProps) {
         <button
           key={chain.id}
           onClick={() => onChange(chain.id)}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
             value === chain.id
-              ? "bg-blue-600 text-white"
+              ? "bg-accent-600 text-white ring-1 ring-accent-500/50"
               : "bg-gray-800 text-gray-300 hover:bg-gray-700"
           }`}
         >

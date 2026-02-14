@@ -31,10 +31,10 @@ export default function AccountSummary({
   ];
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
+    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 animate-fade-in-up">
       <div className="flex items-center gap-2 mb-4">
         <h2 className="text-lg font-semibold text-white">Account Summary</h2>
-        <span className="px-2 py-0.5 bg-blue-600/20 text-blue-400 rounded text-xs font-medium">
+        <span className="px-2 py-0.5 bg-accent-600/20 text-accent-400 rounded text-xs font-medium">
           {chain.name}
         </span>
       </div>

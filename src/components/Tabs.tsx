@@ -37,7 +37,7 @@ export default function Tabs({ tabs, defaultTab, children }: TabsProps) {
               </span>
             )}
             {active === tab.id && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-500 animate-scale-in" />
             )}
           </button>
         ))}

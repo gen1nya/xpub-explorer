@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  xpub-explorer:
+    build: .
+    container_name: xpub-explorer
+    restart: unless-stopped
+    environment:
+      - NOWNODES_API_KEY=${NOWNODES_API_KEY}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.explorer.rule=Host(`explorer.rus.ebatel.online`)"
+      - "traefik.http.routers.explorer.entrypoints=websecure"
+      - "traefik.http.routers.explorer.tls.certresolver=le"
+      - "traefik.http.services.explorer.loadbalancer.server.port=3000"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true

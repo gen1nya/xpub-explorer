@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import InteractiveBackground from "@/components/InteractiveBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-gray-950 text-white min-h-screen">
-        <header className="border-b border-gray-800">
+        <InteractiveBackground />
+        <header className="relative z-10 border-b border-gray-800">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="text-xl font-bold text-white hover:text-accent-400 transition-colors">
               xpub Explorer
@@ -25,7 +27,7 @@ export default function RootLayout({
             </span>
           </div>
         </header>
-        <main className="max-w-6xl mx-auto px-4 py-8 animate-fade-in">{children}</main>
+        <main className="relative z-10 max-w-6xl mx-auto px-4 py-8 animate-fade-in">{children}</main>
       </body>
     </html>
   );
